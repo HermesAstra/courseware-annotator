@@ -148,6 +148,12 @@ def wrap_cjk(text, width, fs, font):
                 if fits(cur + " "):
                     cur += " "
             continue
+        if tok[0] in NO_LINE_START and not cur.strip():
+            if lines:                        # 行首标点：挂回上一行
+                lines[-1] = lines[-1].rstrip() + tok
+            else:
+                cur = tok
+            continue
         cand = cur + tok
         if fits(cand):
             cur = cand
@@ -157,7 +163,13 @@ def wrap_cjk(text, width, fs, font):
             lines.extend(parts)
             continue
         if tok[0] in NO_LINE_START:          # 标点不另起一行
-            lines.append(cand.rstrip()); cur = ""
+            if cur.strip():
+                lines.append(cand.rstrip())
+            elif lines:                      # 连续标点：挂到上一行，别单独成行
+                lines[-1] = lines[-1].rstrip() + tok
+            else:
+                lines.append(tok)
+            cur = ""
             continue
         lines.append(cur.rstrip()); cur = tok
     if cur.strip():

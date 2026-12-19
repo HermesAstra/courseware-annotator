@@ -12,7 +12,7 @@ lecture-01.pptx ──► PDF ──► per-page manifest ──► annotations 
                               讲义 P12 · 原课件 P9          ← one landscape page per slide
 ```
 
-- [SKILL.md](SKILL.md) — the full pipeline, the editorial rules, the 14 hard-won layout
+- [SKILL.md](SKILL.md) — the full pipeline, the editorial rules, the 15 hard-won layout
   rules and the limits. This is the authoritative document; read it before running anything.
 - `scripts/` — the pipeline (`prepare` → `slice` → `check` → `build` → `qa`, plus `preview`
   for single pages and front matter).

@@ -221,6 +221,12 @@ Per page: `{"n", "title", "kp", "supp", "drop", "merge", "notes"}`
     its text is identical to what `build.py` ships (checked page by page on the RNA deck:
     all 5 front pages matched exactly). Settle every front-matter string (title, cover
     bullets, chapter names) with `--front` before spending a full build on it.
+15. **Closing punctuation must not start a line, even after another hanging mark.**
+    `wrap_cjk()` checks the 行首禁则 before the fixed-width branch and appends a
+    punctuation token with an empty `cur` back onto the previous line. Without this,
+    `（…）、…` or `…）。` can leave the second mark alone on a new line after the first
+    mark already hung. When editing cover bullets or annotation text with adjacent
+    closing punctuation, check the rendered line breaks.
 
 ---
 
