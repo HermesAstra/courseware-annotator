@@ -132,6 +132,24 @@ Run artifacts (`work/`, `out/`, `output/`, previews) are git-ignored.
 
 Print advice: A4 landscape, duplex, "fit to page".
 
+## Versioning and releases
+
+Releases follow Semantic Versioning. A release is published from a `v*` tag:
+
+1. add a `## [vX.Y.Z] - YYYY-MM-DD` section to [`CHANGELOG.md`](CHANGELOG.md);
+2. commit and push the change;
+3. tag the commit and push the tag:
+
+   ```bash
+   git tag -a vX.Y.Z -m "courseware-annotator vX.Y.Z"
+   git push origin vX.Y.Z
+   ```
+
+The [`Release`](.github/workflows/release.yml) GitHub Actions workflow reads the matching
+`CHANGELOG.md` section and creates or updates the GitHub Release automatically. GitHub
+also attaches source zip and tar.gz archives to every release; no separate asset upload
+is required.
+
 ## Limits (read these)
 
 - **Automated checks cannot judge aesthetics.** `qa.py` proves no note sits on slide ink and
