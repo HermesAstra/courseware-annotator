@@ -60,18 +60,42 @@ No LaTeX, no matplotlib, no headless browser.
 
 ## Install as a skill
 
-Copy this directory into your skills folder, keeping the directory name:
+An installed skill only needs its runtime files:
+
+- `SKILL.md`
+- `scripts/`
+- `templates/`
+- `LICENSE`
+
+Do **not** copy `.git/`, `.github/`, `.gitignore`, `.gitattributes`, `README.md`, or
+`CHANGELOG.md` into the skills folder; those are for repository management and releases.
+
+From a clone (Unix-like):
 
 ```bash
-# DeepSeek Harness
-cp -r courseware-annotator ~/.dsh/skills/
-
-# Claude-style skill folders
-cp -r courseware-annotator ~/.claude/skills/
+git clone https://github.com/HermesAstra/courseware-annotator.git /tmp/courseware-annotator
+mkdir -p ~/.dsh/skills/courseware-annotator
+cp /tmp/courseware-annotator/SKILL.md /tmp/courseware-annotator/LICENSE \
+   ~/.dsh/skills/courseware-annotator/
+cp -r /tmp/courseware-annotator/scripts /tmp/courseware-annotator/templates \
+      ~/.dsh/skills/courseware-annotator/
 ```
 
-`SKILL.md` carries the frontmatter (`name`, `description`) the skill loaders expect. The
-scripts also run standalone, without any skill host.
+On Windows PowerShell:
+
+```powershell
+git clone https://github.com/HermesAstra/courseware-annotator.git "$env:TEMP\courseware-annotator"
+$src = "$env:TEMP\courseware-annotator"
+$dst = "$HOME\.dsh\skills\courseware-annotator"
+New-Item -ItemType Directory -Force "$dst\scripts", "$dst\templates" | Out-Null
+Copy-Item "$src\SKILL.md", "$src\LICENSE" $dst -Force
+Copy-Item "$src\scripts\*" "$dst\scripts" -Recurse -Force
+Copy-Item "$src\templates\*" "$dst\templates" -Recurse -Force
+```
+
+Use `~/.claude/skills/courseware-annotator` for Claude-style skill folders. `SKILL.md`
+carries the frontmatter (`name`, `description`) the skill loaders expect. The scripts also
+run standalone, without any skill host.
 
 ## Quick start
 
